@@ -1,0 +1,636 @@
+{
+  "generated_at": "2026-12-06",
+  "task": "task-090",
+  "generated_by_step": "step-002 检索并导入新闻配图与媒体素材",
+  "purpose": "为《中国开源大模型领域新闻摘要清单》准备可选配图与媒体素材清单。媒体为可选增强项；本清单只记录真实检索、真实核验努力与真实导入结果，不编造本地路径。",
+  "incremental_basis": {
+    "note": "本步骤按工单要求“在既有 docs/media_manifest.json 基础上做增量补全”，未从零重建项目结构；但读取后发现既有文件内容不属于本任务素材。",
+    "existing_file_facts": {
+      "path": "docs/media_manifest.json",
+      "observed_sha256_before_rewrite": "1e7656d85acc64e29ef8709eea984a3aa341bb4e105cba6d556dac1e149fcc77",
+      "prior_task": "task-079（《2026 年全球开源大事记》Markdown 详尽版）",
+      "prior_generated_by_step": "step-003 媒体搜集：候选配图检索与合规导入",
+      "json_validity_before_rewrite": "合法 JSON（可解析），但主题、检索词、候选与导入记录均指向 task-079 的 FOSDEM / KubeCon / OpenSSF 等开源会议主题，与中国开源大模型新闻无关",
+      "imported_records_before_rewrite": "none（既有 selected 为空数组；2 条 FOSDEM 导入尝试记录为 failed/HTTP 429，且不属于本任务素材）",
+      "fields_complete_before_rewrite": "结构完整（search_scope / selected / import_attempts / excluded / unverified_gaps / notes 齐全），可直接沿用其字段契约",
+      "conflict_statement": "路径契约（docs/media_manifest.json）一致，但内容契约（本任务素材）不一致。处理方式：保留既有文件的字段结构与记录规范，内容改写为本任务（task-090）的真实检索与导入结果；既有 task-079 的 FOSDEM 导入记录不予继承，也不作为本任务的复用素材。"
+    },
+    "reuse_decision": "仅复用字段结构（schema），复用素材 0 条。"
+  },
+  "local_memory_reuse": {
+    "requirement": "requirement-5 对应：先检索本地知识库并复用既有媒体素材记录，复用情况写明。",
+    "tool": "MemorySearchTool",
+    "rounds": [
+      {
+        "round": 1,
+        "scope": "global",
+        "query": "中国开源大模型 配图 图像素材 media manifest 许可证",
+        "hits_total": 6,
+        "hits_source_breakdown": "rag_document 6 / memory 0",
+        "hit_ids": [4557, 4556, 4555, 4549, 4548, 4547],
+        "hit_titles": [
+          "Vibe-Research/CHANGELOG.md at main - GitHub",
+          "HunyuanOCR/README_zh.md at main - GitHub",
+          "广东省人民政府办公厅关于印发《广东省加快推进人工智能全域全时…行动方案》的通知",
+          "国务院关于深入实施“人工智能+”行动的意见",
+          "project-maya/README.zh-CN.md at main - GitHub",
+          "OpenAI 上线科学博客，Claude Code 推出代码模式"
+        ],
+        "media_asset_records": 0,
+        "reuse": "否",
+        "reason": "全部为文本网页归档（监管文件、模型 README、行业日报），无一条是图像/音视频素材或素材导入记录，无可复用媒体条目"
+      },
+      {
+        "round": 2,
+        "scope": "project",
+        "query": "图片 配图 媒体清单 media_manifest 导入 图像素材",
+        "hits_total": 4,
+        "hits_source_breakdown": "rag_document 4 / memory 0",
+        "hit_ids": [4556, 4548, 4544, 4542],
+        "hit_titles": [
+          "HunyuanOCR/README_zh.md at main - GitHub",
+          "project-maya/README.zh-CN.md at main - GitHub",
+          "DeepSeek首次登顶豆包退居次席垂类产品强势崛起 - 网易",
+          "leeguandong/Awesome-Chinese-Stable-Diffusion（中文文生图资源列表）"
+        ],
+        "media_asset_records": 0,
+        "reuse": "否",
+        "reason": "与第 1 轮部分重叠（4556、4548），其余为文本归档；Awesome-Chinese-Stable-Diffusion 为文生图数据集/工具列表，属数据集资源清单而非可直接引用的媒体素材文件"
+      },
+      {
+        "round": 3,
+        "scope": "task",
+        "query": "智谱 GLM Kimi 月之暗面 DeepSeek logo 图像 截图 素材",
+        "hits_total": 7,
+        "hits_source_breakdown": "memory 1 / rag_document 6",
+        "hit_ids": ["fbe23f55-0e16-4a82-8be0-b760d530f05e", 4558, 4556, 4555, 4553, 4552, 4551],
+        "hit_titles": [
+          "decision:task-090:plan（本任务计划决策记忆）",
+          "08-hf-open-models-summer-2026.md - GitHub",
+          "HunyuanOCR/README_zh.md at main - GitHub",
+          "广东省人民政府办公厅…行动方案",
+          "以人工智能为引领赋能高质量发展 - 求是网",
+          "新华深读｜2026年中国AI发展趋势前瞻",
+          "智能原生：从“概念图景”到“现实生产力” - 人民日报"
+        ],
+        "media_asset_records": 0,
+        "reuse": "否",
+        "reason": "唯一 memory 命中为本任务计划决策（非素材）；其余文本归档含中国 AI/开源背景数据，可用作文本佐证，但不构成媒体素材条目"
+      }
+    ],
+    "conclusion": "三轮共 17 条命中，其中 memory 1 条、rag_document 16 条（含跨轮重复：4556、4548、4555 等）。媒体/图像素材记录命中 0 条，复用素材 0 条；因此配图检索无法复用本地素材，全部改为对 docs/research_notes_china_open_source_llm_news.md 的事件主体新检索。复用情况说明：仅复用了既有 docs/media_manifest.json 的字段结构（见 incremental_basis），未复用任何素材文件或媒体记录。",
+    "anchor_events_from_text_notes": [
+      "智谱 AI — GLM-5（2026-02-11 开源，MIT License，GitHub/Hugging Face/ModelScope）",
+      "月之暗面（Kimi）— Kimi K3（事件 2026-07，36氪 2026-09-07 报道）",
+      "DeepSeek — 估值约 4000 亿元、筹备上市（36氪 2026-09-07）",
+      "阿里 Qwen 系（Qwen4 官方页未取得正文，登记为缺口 G5）",
+      "腾讯混元（Hy4 官方页占位，缺口 G1）、MiniMax（M3.1 Flash，缺口 G2）",
+      "政策与展会背景：工信部等八部门“人工智能+制造”实施意见（2026-01-09 发布）、WAIC 2026（世界人工智能大会）"
+    ]
+  },
+  "search_scope": {
+    "tools_used": [
+      "MemorySearchTool（3 轮：global / project / task，见 local_memory_reuse）",
+      "ImageSearchTool（后端 searxng，5 组检索词，每组返回 8 条候选，合计 40 条候选条目）",
+      "WebFetchTool（3 次尝试：维基共享资源 API imageinfo/extmetadata 与文件命名空间检索，全部 Net::OpenTimeout，核验渠道失效）",
+      "WebSearchTool（2 组检索词，用于替代性地核验维基百科/维基共享资源文件页的授权声明文本）",
+      "ImageImportTool（1 次实际导入尝试，失败）"
+    ],
+    "tools_requested_but_unavailable": [
+      {
+        "tool": "MediaSearchTool（音视频）",
+        "note": "本步骤未执行音视频检索：文本笔记中的可核验事件均无官方音视频素材线索，且图像侧已因导入通道不可用而无法落地；音视频属未覆盖范围，登记于 unverified_gaps。"
+      },
+      {
+        "tool": "WebFetchTool 网络通道",
+        "note": "3 次请求均返回 protocol 级 Net::OpenTimeout（WebFetch 网络不可达），导致无法用维基共享资源 API 的 extmetadata 机器核验许可证字段；已改用 WebSearchTool 检索文件页授权声明文本作为替代证据，并如实标注其为间接核验。"
+      }
+    ],
+    "queries": [
+      {
+        "tool": "ImageSearchTool",
+        "query": "DeepSeek logo",
+        "candidates_returned": 8,
+        "result": "命中头像库/图库聚合站（1000logos、crystalpng、vecteezy、Pinterest、LobeHub 图标包）、第三方新闻稿配图，以及 1 条维基共享资源文件（File:Deepseek-logo-icon.svg）"
+      },
+      {
+        "tool": "ImageSearchTool",
+        "query": "Zhipu AI GLM logo 智谱",
+        "candidates_returned": 8,
+        "result": "命中第三方 GLM-5 API 代理站 og-image、百度百科企业图、雷科技 GLM-4-9B 报道配图、AI 工具目录（codigital / aipicks）截图、Pinterest 转载；无一条提供可核验许可证"
+      },
+      {
+        "tool": "ImageSearchTool",
+        "query": "Moonshot AI Kimi logo",
+        "candidates_returned": 8,
+        "result": "命中 en.wikipedia 本地文件 Kimi-logo-2025.png（非自由/合理使用类）、月之暗面官网站内图标、notebookcheck 与 TechTimes 报道配图、brandlogos/searchyour 等 logo 聚合站"
+      },
+      {
+        "tool": "ImageSearchTool",
+        "query": "World Artificial Intelligence Conference 2026 Shanghai WAIC",
+        "candidates_returned": 8,
+        "result": "命中 PyTorch 活动页截图、上海市政府法文站新闻图、NDB（新开发银行）活动页照片、CGTN 2026-07-15 报道图、Global Times 图集转载（经 Pinterest）、展会信息站与 AIII 页面图"
+      },
+      {
+        "tool": "ImageSearchTool",
+        "query": "Alibaba Qwen logo open source model",
+        "candidates_returned": 8,
+        "result": "命中阿里云 OSS 上的官方 logo_qwen.jpg（经 GitHub QwenLM/Qwen README）、高校个人主页（LAMDA）转载、Reuters 2026-08-07 报道配图（授权参数链接）、Deccan Chronicle 与日本博客配图、Pinterest 转载"
+      },
+      {
+        "tool": "WebSearchTool",
+        "query": "\"Deepseek-logo-icon.svg\" Wikimedia Commons license public domain textlogo",
+        "candidates_returned": 6,
+        "result": "返回 ko.wikipedia / es.wikipedia / ps.wikipedia 的 File:DeepSeek logo.svg 文件页片段，正文含 MIT（Expat）许可全文与商标权提示，可作为该标识授权的间接证据"
+      },
+      {
+        "tool": "WebSearchTool",
+        "query": "commons.wikimedia.org File DeepSeek logo icon svg 授权 版权",
+        "candidates_returned": 5,
+        "result": "zh.wikipedia 的 File:DeepSeek-icon.svg 页面片段写明“该文件以Expat许可协议（有时被称作MIT许可协议）授权发布”，与上一组互相印证"
+      }
+    ],
+    "candidate_urls_total_note": "系统侧统计到本次步骤候选 URL 共 166 条（含缩略图、重复项与检索页链接，非去重后媒体数量）；本清单按检索词逐组记录返回条数（ImageSearchTool 5×8=40 条结构化候选 + WebSearchTool 检索页链接），未对 166 条逐条去重计数。本地知识库命中 17 条（见 local_memory_reuse），媒体素材记录 0 条。"
+  },
+  "selected": [],
+  "imported": [],
+  "selected_empty_reason": "本次唯一一次真实导入尝试失败（图片源 Net::OpenTimeout），无任何 status=imported / index_ready=true 的入库记录；因此 selected 与 imported 均保持空数组，绝不写入指向不存在文件的 local_path。此外，候选侧的许可证核验渠道（WebFetchTool → 维基共享资源 API extmetadata）整体不可达，40 条图像候选中仅 1 条取得间接授权证据（MIT/Expat + 商标提示），其余均无许可证字段，按规则不得导入。",
+  "import_attempts": [
+    {
+      "attempt_no": 1,
+      "title": "DeepSeek 标识（图标版）",
+      "associated_news": "研究笔记 §7.1 E5（DeepSeek 估值约 4000 亿元、筹备上市）与 §3 厂商维度",
+      "media_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Deepseek-logo-icon.svg/960px-Deepseek-logo-icon.svg.png",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Deepseek-logo-icon.svg",
+      "author_or_institution": "文件页托管方：维基共享资源（Wikimedia Commons）；标识权利人：DeepSeek（深度求索）。文件页 Artist 字段因 WebFetch 通道不可达未取得（记 null）",
+      "date": "未取得（检索返回 published_at=null；Commons 文件页 extmetadata 未能抓取）",
+      "license": "MIT License（Expat）—— 依据 zh.wikipedia File:DeepSeek-icon.svg 与 ko/es/ps.wikipedia File:DeepSeek logo.svg 文件页授权声明片段（WebSearchTool 取得）；同时含商标权提示，商用需自行确认商标合规",
+      "license_verification_method": "间接核验：维基共享资源 API（extmetadata）因 Net::OpenTimeout 失败，改由 WebSearchTool 检索同名/同源文件页授权文本，两组检索结果相互印证；未取得 Commons extmetadata 机器字段，故标注为间接核验而非已核验",
+      "resolution": "未取得（未取到 imageinfo size 字段）",
+      "tool": "ImageImportTool",
+      "target_local_path": "docs/media/deepseek-logo-icon.png",
+      "import_status": "failed",
+      "import_error": "image import error: image source unavailable: Net::OpenTimeout",
+      "local_path": null,
+      "index_ready": false,
+      "fallback": "不重试、不伪造本地路径；正文如需该主体示意，改用文字描述或后续步骤在导入通道恢复后重新执行导入并重写本清单"
+    }
+  ],
+  "import_attempt_count": 1,
+  "excluded": [
+    {
+      "group": "A. 许可证已取得间接证据但导入失败的候选（唯一进入导入的合规候选）",
+      "candidates_count": 1,
+      "items": [
+        {
+          "title": "DeepSeek 标识（图标版，Commons 缩略图 PNG）",
+          "media_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Deepseek-logo-icon.svg/960px-Deepseek-logo-icon.svg.png",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Deepseek-logo-icon.svg",
+          "author_or_institution": "维基共享资源托管；权利人 DeepSeek（深度求索）；Artist 字段未取得",
+          "date": "未取得",
+          "license_or_copyright_status": "MIT（Expat）+ 商标权提示（间接核验）",
+          "exclusion_reason": "导入失败：image source unavailable: Net::OpenTimeout；无本地文件，故不入 selected"
+        }
+      ]
+    },
+    {
+      "group": "B. DeepSeek 主题其余候选（图库 / 聚合站 / 第三方新闻稿，许可证不明）",
+      "search_scope": "ImageSearchTool：'DeepSeek logo'（8 条）",
+      "candidates_count": 7,
+      "items": [
+        {
+          "title": "DeepSeek Logo and symbol, meaning, history, PNG, brand",
+          "media_url": "https://1000logos.net/wp-content/uploads/2025/01/DeepSeek-Logo.png",
+          "source_page_url": "https://1000logos.net/deepseek-logo/",
+          "author_or_institution": "1000logos.net（第三方 logo 图库）；creator 字段 null",
+          "date": "未取得（published_at=null）",
+          "license_or_copyright_status": "未取得：图库站未见 CC 授权声明，属第三方汇编",
+          "exclusion_reason": "许可证不明，无法确认再分发权利"
+        },
+        {
+          "title": "DeepSeek (2024)（Pinterest 转载图）",
+          "media_url": "https://i.pinimg.com/originals/af/f9/20/aff920ea8d3eac28ce172e61a5cff0f0.png",
+          "source_page_url": "https://www.pinterest.com/pin/e1_AfqPShyq7eGxqoC4Az1vLeWynCjxZ9auca2h6ugFsoz0PtRmgfd_/",
+          "author_or_institution": "Pinterest 用户转载；原始版权方不可追溯；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得：聚合转载，原始来源不可追溯",
+          "exclusion_reason": "版权方不可追溯，存在转载授权风险"
+        },
+        {
+          "title": "DeepSeek V4 Released 报道配图",
+          "media_url": "https://www.androidsage.com/wp-content/uploads/2025/01/DeepSeek.jpg",
+          "source_page_url": "https://www.androidsage.com/2026/04/24/deepseek-v4-released-a-better-ai-alternative-to-chatgpt/",
+          "author_or_institution": "AndroidSage（第三方媒体）；creator 字段 null",
+          "date": "2026-04-24（据 URL 路径；页面标注未核验）",
+          "license_or_copyright_status": "未取得：媒体配图默认版权保留，未见授权声明",
+          "exclusion_reason": "商用/再分发授权不明"
+        },
+        {
+          "title": "Pinterest 转载（webp，来源指向 medium 图床）",
+          "media_url": "https://i.pinimg.com/originals/49/f2/6a/49f26afb4add04b9f89571198c3264e7.webp",
+          "source_page_url": "https://i0.wp.com/miro.medium.com/v2/resize:fit:349/1*4d4kJxoGrYFfEyx2TYxK5g.png?w=1920&resize=1920,1689&ssl=1",
+          "author_or_institution": "Pinterest 转载 / Medium 用户图；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得：来源页为图片直链而非可核验文章页",
+          "exclusion_reason": "来源页不可核验且无许可证字段"
+        },
+        {
+          "title": "LobeHub 图标包（deepseek-color.png）",
+          "media_url": "https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/deepseek-color.png",
+          "source_page_url": "https://lobehub.com/ja/icons/deepseek",
+          "author_or_institution": "LobeHub（lobe-icons 项目）；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得：图标包仓库许可证未在本步骤核验，且图标本身属第三方商标",
+          "exclusion_reason": "仓库许可证未核验 + 商标使用范围未确认"
+        },
+        {
+          "title": "Vecteezy DeepSeek logo（标注 free download）",
+          "media_url": "https://static.vecteezy.com/system/resources/previews/067/065/674/non_2x/deepseek-logo-square-rounded-deepseek-logo-deepseek-logo-free-download-free-png.png",
+          "source_page_url": "https://www.vecteezy.com/png/67065674-deepseek-logo-square-rounded-deepseek-logo-deepseek-logo-free-download",
+          "author_or_institution": "Vecteezy（第三方素材站）；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得：需账号并受站点授权条款约束（非 CC）",
+          "exclusion_reason": "站点授权条款未核验，且属商标图形再分发"
+        },
+        {
+          "title": "CrystalPNG DeepSeek Logo PNG",
+          "media_url": "https://crystalpng.com/wp-content/uploads/2025/01/deepseek-logo-01.png",
+          "source_page_url": "https://crystalpng.com/product/deepseek-logo/",
+          "author_or_institution": "CrystalPNG（第三方素材站）；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得：素材站商品页，无 CC 声明",
+          "exclusion_reason": "许可证不明"
+        }
+      ]
+    },
+    {
+      "group": "C. 智谱（Zhipu AI）/ GLM 主题候选（第三方代理站、目录站与媒体配图，许可证不明）",
+      "search_scope": "ImageSearchTool：'Zhipu AI GLM logo 智谱'（8 条）",
+      "candidates_count": 8,
+      "items": [
+        {
+          "title": "GLM-5 API 第三方代理站 og-image",
+          "media_url": "https://glm5api.com/og-image.png",
+          "source_page_url": "https://glm5api.com/zh/",
+          "author_or_institution": "glm5api.com（第三方 API 代理站，非智谱官方）；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得",
+          "exclusion_reason": "非官方站点、无授权声明，且站点主体身份不明"
+        },
+        {
+          "title": "北京智谱华章科技 百度百科配图",
+          "media_url": "https://gbaike-image.cdn.bcebos.com/8326cffc1e178a82b90182cad75f648da9773912421e/8326cffc1e178a82b90182cad75f648da9773912421e_url",
+          "source_page_url": "https://baike.baidu.com/ja/item/Beijing%20Zhipu%20Huazhang%20Technology%20Co.%2C%20Ltd./326795",
+          "author_or_institution": "百度百科（百科词条图）；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得：百科图版权归上传者/原权利人，无开放许可",
+          "exclusion_reason": "许可证不明"
+        },
+        {
+          "title": "Zhipu AI 被纳入关键指数报道配图（Pinterest 转载）",
+          "media_url": "https://i.pinimg.com/originals/c6/c4/4e/c6c44e193a26c3656e0a4548b7be0522.jpg",
+          "source_page_url": "https://www.bignewsnetwork.com/news/279240986/china-zhipu-ai-32-other-chinese-stocks-added-to-key-index",
+          "author_or_institution": "Big News Network（转载媒体）/ Pinterest 聚合；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得",
+          "exclusion_reason": "聚合转载，原始版权方不可追溯"
+        },
+        {
+          "title": "GLM-4-9B 报道配图（雷科技 094914…）",
+          "media_url": "https://img.leikeji.com/resource/img/094914af647b4439bd2c7c9d331e3c49.jpg@165-0-4804-2882a",
+          "source_page_url": "https://www.leikeji.com/article/63707",
+          "author_or_institution": "雷科技（媒体）；creator 字段 null",
+          "date": "未取得（文章未标注日期字段；主题为 GLM-4-9B，非本任务主表事件）",
+          "license_or_copyright_status": "未取得：媒体配图默认版权保留",
+          "exclusion_reason": "许可证不明，且事件（GLM-4-9B）不在本任务主表"
+        },
+        {
+          "title": "Z.ai logo（AI 工具目录缓存 SVG）",
+          "media_url": "https://ai.codigital.co.jp/logos/fetched/z-ai.svg",
+          "source_page_url": "https://ai.codigital.co.jp/ja/tools/z-ai/",
+          "author_or_institution": "codigital.co.jp（第三方工具目录）；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得：目录站缓存，无授权声明",
+          "exclusion_reason": "许可证不明"
+        },
+        {
+          "title": "Z.ai 竞争 Anthropic/OpenAI 报道配图（Pinterest 转载）",
+          "media_url": "https://i.pinimg.com/originals/77/67/75/7767759b50028ed9c2021a86d64c6e8a.jpg",
+          "source_page_url": "http://www.spokesman.com/stories/2026/aug/14/zai-to-rival-anthropic-openai-in-coding-with-new-a/",
+          "author_or_institution": "The Spokesman-Review（媒体）/ Pinterest 聚合；creator 字段 null",
+          "date": "2026-08-14（据 URL 路径；页面未核验）",
+          "license_or_copyright_status": "未取得",
+          "exclusion_reason": "聚合转载且许可证不明"
+        },
+        {
+          "title": "Zhipu AI 产品页截图（aipicks）",
+          "media_url": "https://img.aipicks.jp/tool-screenshots/zhipu-ai-home.webp",
+          "source_page_url": "https://aipicks.jp/tool/zhipu-ai",
+          "author_or_institution": "AI PICKS（第三方评测站）；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得：含第三方界面截图，界面版权归原产品",
+          "exclusion_reason": "界面截图版权与许可证均不明"
+        },
+        {
+          "title": "GLM-4-9B 报道配图（雷科技 2ed1a2…）",
+          "media_url": "https://img.leikeji.com/resource/img/2ed1a2431ca8428c8ebe8c9680edff80.jpeg",
+          "source_page_url": "https://www.leikeji.com/article/63707",
+          "author_or_institution": "雷科技（媒体）；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得",
+          "exclusion_reason": "许可证不明，且事件不在本任务主表"
+        }
+      ]
+    },
+    {
+      "group": "D. 月之暗面 / Kimi 主题候选（含非自由版权文件与官方站内图标）",
+      "search_scope": "ImageSearchTool：'Moonshot AI Kimi logo'（8 条）",
+      "candidates_count": 8,
+      "items": [
+        {
+          "title": "Kimi-logo-2025.png（英文维基百科本地文件）",
+          "media_url": "https://upload.wikimedia.org/wikipedia/en/8/87/Kimi-logo-2025.png",
+          "source_page_url": "https://en.wikipedia.org/wiki/Kimi_(AI)",
+          "author_or_institution": "英文维基百科本地文件（上传者未在本步骤取得）；权利人月之暗面；creator 字段 null",
+          "date": "未取得（published_at=null）",
+          "license_or_copyright_status": "未取得/高度可能为非自由（合理使用）：该文件位于 en.wikipedia 本地文件空间而非 Commons，通常按 fair use 使用，不允许再分发或商用",
+          "exclusion_reason": "非自由版权（合理使用）素材，不具备可再分发许可，不得导入"
+        },
+        {
+          "title": "Kimi K2 发布报道配图（notebookcheck.info）",
+          "media_url": "https://www.notebookcheck.info/fileadmin/Notebooks/News/_nc5/Moonshot-AI-releases-Kimi-K2-Free-and-smarter-than-DeepSeek.jpg",
+          "source_page_url": "https://www.notebookcheck.info/A-Moonshot-AI-lanca-o-Kimi-K2-um-rival-gratuito-e-mais-inteligente-do-DeepSeek.1103942.0.html",
+          "author_or_institution": "Notebookcheck（媒体）；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得：媒体配图默认版权保留",
+          "exclusion_reason": "许可证不明"
+        },
+        {
+          "title": "Kimi App Store 截图（Pinterest 转载）",
+          "media_url": "https://i.pinimg.com/originals/ec/3b/84/ec3b8436cbc92792fb54569578783ccb.jpg",
+          "source_page_url": "https://apps.apple.com/us/app/kimi-ok-computer-is-live/id6474233312",
+          "author_or_institution": "Apple App Store 页面 / Pinterest 聚合；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得：应用商店截图版权归开发者与平台",
+          "exclusion_reason": "许可证不明 + 转载来源不可追溯"
+        },
+        {
+          "title": "月之暗面官网站内图标 kimi-icon.webp",
+          "media_url": "https://statics.kimi.ai/moonshot-ai/assets/static/kimi-icon.ByIGCGon.webp",
+          "source_page_url": "https://www.moonshot.ai/",
+          "author_or_institution": "月之暗面（Moonshot AI）官方站点；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得：官方站资源为版权保留（All rights reserved 类），未见开放许可",
+          "exclusion_reason": "无开放许可，商标/版权均归权利人，不能作为可再分发素材"
+        },
+        {
+          "title": "Moonshot AI logo（searchyour.ai）",
+          "media_url": "https://www.searchyour.ai/archivos/moonshot-ai-logo-p.jpg",
+          "source_page_url": "https://www.searchyour.ai/en/kimi-ai",
+          "author_or_institution": "SearchYour.ai（第三方目录站）；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得",
+          "exclusion_reason": "许可证不明"
+        },
+        {
+          "title": "Kimi K3 订阅暂停报道配图（TechTimes，Pinterest 转载）",
+          "media_url": "https://i.pinimg.com/originals/81/eb/57/81eb5733d8f27507965c32f052084a2f.webp",
+          "source_page_url": "https://techtimes.com/articles/321155/20260721/kimi-k3-subscription-pause-exposes-gpu-crunch-behind-open-weight-strategy.htm",
+          "author_or_institution": "TechTimes（媒体）/ Pinterest 聚合；creator 字段 null",
+          "date": "2026-07-21（据 URL 路径；与本任务 Kimi K3 事件同月，但仍属第三方配图）",
+          "license_or_copyright_status": "未取得",
+          "exclusion_reason": "聚合转载 + 许可证不明"
+        },
+        {
+          "title": "Kimi K2 发布报道配图（notebookcheck.net）",
+          "media_url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/Moonshot-AI-releases-Kimi-K2-Free-and-smarter-than-DeepSeek.jpg",
+          "source_page_url": "https://www.notebookcheck.net/Moonshot-AI-releases-Kimi-K2-A-free-smarter-rival-to-DeepSeek.1103660.0.html",
+          "author_or_institution": "Notebookcheck（媒体）；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得",
+          "exclusion_reason": "许可证不明（与 .info 域为同一图）"
+        },
+        {
+          "title": "Moonshot AI / Kimi logo（brandlogos.net）",
+          "media_url": "https://brandlogos.net/wp-content/uploads/2026/03/moonshot-ai-logo-1024x167.png",
+          "source_page_url": "https://brandlogos.net/kimi-chatbot-114465.html",
+          "author_or_institution": "BrandLogos.net（第三方 logo 库）；creator 字段 null",
+          "date": "2026-03（据上传路径，未核验）",
+          "license_or_copyright_status": "未取得：logo 库未提供 CC 声明",
+          "exclusion_reason": "许可证不明 + 商标再分发风险"
+        }
+      ]
+    },
+    {
+      "group": "E. WAIC 2026（世界人工智能大会）现场与活动图（机构页 / 媒体图 / 展会站）",
+      "search_scope": "ImageSearchTool：'World Artificial Intelligence Conference 2026 Shanghai WAIC'（8 条）",
+      "candidates_count": 8,
+      "items": [
+        {
+          "title": "WAIC 2026 活动页截图（PyTorch）",
+          "media_url": "https://pytorch.org/wp-content/uploads/2026/06/Screenshot-2026-06-24-at-11.41.34-AM.png",
+          "source_page_url": "https://pytorch.org/event/world-artificial-intelligence-conference-waic-2026/",
+          "author_or_institution": "PyTorch Foundation 活动页；creator 字段 null",
+          "date": "2026-06-24（据文件名时间戳，未核验）",
+          "license_or_copyright_status": "未取得：页面截图，站点版权保留",
+          "exclusion_reason": "许可证不明 + 属页面截图而非现场纪实"
+        },
+        {
+          "title": "WAIC 2026 报道配图（上海市政府法文站）",
+          "media_url": "https://french.shanghai.gov.cn/cmsres/c1/c10d292db2ea4cceb213a8086c81fdf3/14dba61b399baabd2dbfeab78cda637b.png",
+          "source_page_url": "https://french.shanghai.gov.cn/fr-Editorspick-DoBusiness/20260714/c3a423a11b634db2878da64bd7f6a213.html",
+          "author_or_institution": "上海市人民政府新闻稿（政府网站）；creator 字段 null",
+          "date": "2026-07-14（据 URL 路径）",
+          "license_or_copyright_status": "未取得：政府站未见 CC 等开放许可声明，版权状态未核验（政府网站默认版权保留）",
+          "exclusion_reason": "许可证/版权状态未取得，不得凭“政府网站”推定可自由使用"
+        },
+        {
+          "title": "NDB 参加 WAIC 2026 活动照片",
+          "media_url": "https://www.ndb.int/wp-content/uploads/2026/07/WAIC-2026-July17.jpg",
+          "source_page_url": "https://www.ndb.int/event/ndb-at-world-artificial-intelligence-conference-waic-2026/",
+          "author_or_institution": "新开发银行（NDB）官方活动页；creator 字段 null",
+          "date": "2026-07-17（据文件名；页面未核验）",
+          "license_or_copyright_status": "未取得：机构站图片版权保留，无开放许可声明",
+          "exclusion_reason": "许可证不明（含人物肖像风险）"
+        },
+        {
+          "title": "WAIC 2026 视频缩略图（Pinterest 转载，源指向 YouTube 频道）",
+          "media_url": "https://i.pinimg.com/originals/7f/f5/85/7ff5857a9ac31902500c6f78f27c7a2e.png",
+          "source_page_url": "http://youtube.com/@Synopsis360",
+          "author_or_institution": "YouTube 频道 @Synopsis360 / Pinterest 聚合；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得",
+          "exclusion_reason": "来源页不可定位到具体视频，版权与许可证均不明"
+        },
+        {
+          "title": "WAIC 2026 展会信息站配图",
+          "media_url": "https://www.showsbee.com/newmaker/www/u/2022/20229/cfr_img/World-Artificial-Intelligence-Conference.png",
+          "source_page_url": "https://www.showsbee.com/fairs/82054-World-Artificial-Intelligence-Conference-2026.html",
+          "author_or_institution": "Showsbee（第三方展会信息站）；creator 字段 null",
+          "date": "未取得（图片路径含 2022，疑为旧图复用）",
+          "license_or_copyright_status": "未取得",
+          "exclusion_reason": "许可证不明 + 图片年份与 2026 事件不匹配，存在用旧图风险"
+        },
+        {
+          "title": "WAIC 2026 活动图（AIII）",
+          "media_url": "https://aiii.global/wp-content/uploads/2026/06/WAIC-2026.jpg",
+          "source_page_url": "https://aiii.global/waic-2026/",
+          "author_or_institution": "Artificial Intelligence International Institute（AIII）；creator 字段 null",
+          "date": "2026-06（据上传路径，未核验）",
+          "license_or_copyright_status": "未取得",
+          "exclusion_reason": "许可证不明"
+        },
+        {
+          "title": "WAIC 2026 开幕图集（Global Times，经 Pinterest 转载）",
+          "media_url": "https://i.pinimg.com/originals/09/41/ad/0941ade6d5b6189b6fa349542fc53eba.jpg",
+          "source_page_url": "https://www.globaltimes.cn/galleries/6269.html",
+          "author_or_institution": "Global Times（媒体图集）/ Pinterest 聚合；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得",
+          "exclusion_reason": "聚合转载 + 许可证不明"
+        },
+        {
+          "title": "WAIC 2026 报道配图（CGTN）",
+          "media_url": "https://news.cgtn.com/news/2026-07-15/The-2026-World-AI-Conference-A-point-of-departure-1ONn4tF7paU/img/6a472df1fae34d1ba0894c32a35dd091/6a472df1fae34d1ba0894c32a35dd091.jpeg",
+          "source_page_url": "https://news.cgtn.com/news/2026-07-15/The-2026-World-AI-Conference-A-point-of-departure-1ONn4tF7paU/p.html",
+          "author_or_institution": "CGTN（媒体）；creator 字段 null",
+          "date": "2026-07-15（据 URL 路径）",
+          "license_or_copyright_status": "未取得：媒体图片版权保留",
+          "exclusion_reason": "许可证不明"
+        }
+      ]
+    },
+    {
+      "group": "F. 阿里 Qwen 主题候选（官方资产、媒体图与转载）",
+      "search_scope": "ImageSearchTool：'Alibaba Qwen logo open source model'（8 条）",
+      "candidates_count": 8,
+      "items": [
+        {
+          "title": "Qwen logo（高校个人主页转载）",
+          "media_url": "https://www.lamda.nju.edu.cn/zhuk/images/logo_qwen.jpg",
+          "source_page_url": "https://www.lamda.nju.edu.cn/zhuk/",
+          "author_or_institution": "南京大学 LAMDA 组成员个人主页（转载阿里资产）；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得：个人主页转载，原始授权不明",
+          "exclusion_reason": "许可证不明 + 转载来源非权利人"
+        },
+        {
+          "title": "阿里开源模型收费相关报道配图（Reuters）",
+          "media_url": "https://www.reuters.com/resizer/v2/N6K7IWRSSVNFRO3TK3EN7MNP3Y.jpg?auth=415e73841e0ede29c9c89198cd9b3848138418c583d8924c70da952f3d0c4805&width=1920&quality=80",
+          "source_page_url": "https://www.reuters.com/jp/economy/QUCF6KOUD5NMZCT4GM4ZI54JF4-2026-08-07/",
+          "author_or_institution": "Reuters（媒体）；creator 字段 null",
+          "date": "2026-08-07（据 URL 路径）",
+          "license_or_copyright_status": "未取得：Reuters 图片为授权使用（含 auth 令牌链接，禁止再分发）",
+          "exclusion_reason": "版权保留且带访问令牌，明确不可再分发"
+        },
+        {
+          "title": "Qwen 图标（Pinterest 转载）",
+          "media_url": "https://i.pinimg.com/originals/c4/fa/bd/c4fabd8e52b8182c2c62b3dc035ad230.jpg",
+          "source_page_url": "https://www.pinterest.com/pin/e1_AfqPShxUVC7W72FDjJrehcK2TAjP-TGmHJRDRmBjGSdAO9FEQv-Gpg/",
+          "author_or_institution": "Pinterest 用户转载；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得",
+          "exclusion_reason": "版权方不可追溯"
+        },
+        {
+          "title": "阿里开源编码模型报道配图（Deccan Chronicle）",
+          "media_url": "https://www.deccanchronicle.com/h-upload/2025/07/23/1940878-alibaba.webp",
+          "source_page_url": "https://www.deccanchronicle.com/technology/alibaba-unveils-its-most-advanced-open-source-ai-coding-model-1893238",
+          "author_or_institution": "Deccan Chronicle（媒体）；creator 字段 null",
+          "date": "2025-07-23（据上传路径，窗口外）",
+          "license_or_copyright_status": "未取得",
+          "exclusion_reason": "许可证不明且事件在优先时间窗口外"
+        },
+        {
+          "title": "Qwen 官方 logo（qianwen-res OSS，经 QwenLM GitHub README 引用）",
+          "media_url": "https://qianwen-res.oss-cn-beijing.aliyuncs.com/logo_qwen.jpg",
+          "source_page_url": "https://github.com/QwenLM/Qwen/blob/main/README_JA.md",
+          "author_or_institution": "阿里巴巴通义千问团队（官方资产）；creator 字段 null",
+          "date": "未取得（README 未标注图形发布日期）",
+          "license_or_copyright_status": "未取得：仓库代码许可证（Apache-2.0 类）不自动覆盖商标/logo 资产，需单独授权确认",
+          "exclusion_reason": "logo 资产授权未取得，不能以仓库代码许可证推定"
+        },
+        {
+          "title": "Qwen 组织头像（Pinterest 缓存，源指向 GitHub 组织）",
+          "media_url": "https://i.pinimg.com/originals/fe/1c/7e/fe1c7eea7b2f13a858ecf586ce5e480c.png",
+          "source_page_url": "https://github.com/QwenLM",
+          "author_or_institution": "GitHub 组织 QwenLM / Pinterest 缓存；creator 字段 null",
+          "date": "未取得",
+          "license_or_copyright_status": "未取得",
+          "exclusion_reason": "缓存副本，许可证不明"
+        },
+        {
+          "title": "Qwen4 vs Kimi K3 对比文章配图",
+          "media_url": "https://media.saganote.com/images/2026/08/alibaba-qwen3-8-max-open-ai-model.jpg",
+          "source_page_url": "https://saganote.com/qwen4-vs-kimi-k3-open-models",
+          "author_or_institution": "SagaNote（第三方博客）；creator 字段 null",
+          "date": "2026-08（据路径）",
+          "license_or_copyright_status": "未取得",
+          "exclusion_reason": "第三方博客配图，许可证不明；且该文属二手对比，不能作为一手素材来源"
+        },
+        {
+          "title": "Qwen 系列解说文章缩略图",
+          "media_url": "https://liber-craft.co.jp/wp-content/uploads/2026/09/qwen-thumbnail.jpg",
+          "source_page_url": "https://liber-craft.co.jp/column/qwen",
+          "author_or_institution": "liber-craft 株式会社（日本企业博客）；creator 字段 null",
+          "date": "2026-09（据上传路径）",
+          "license_or_copyright_status": "未取得",
+          "exclusion_reason": "企业博客配图，许可证不明"
+        }
+      ]
+    },
+    {
+      "group": "G. 授权声明已取得但未进入导入的候选（导入预算 1–3 条 + 通道不可用）",
+      "search_scope": "WebSearchTool：'\"Deepseek-logo-icon.svg\" Wikimedia Commons license public domain textlogo'（6 条）、'commons.wikimedia.org File DeepSeek logo icon svg 授权 版权'（5 条）",
+      "candidates_count": 2,
+      "items": [
+        {
+          "title": "File:DeepSeek-icon.svg（zh.wikipedia 文件页）",
+          "media_url": "未取得（本步骤未抓取该文件直链）",
+          "source_page_url": "https://zh.wikipedia.org/wiki/File:DeepSeek-icon.svg",
+          "author_or_institution": "维基百科文件页；权利人 DeepSeek",
+          "date": "未取得",
+          "license_or_copyright_status": "Expat（MIT）许可（页面片段明确写明）",
+          "exclusion_reason": "与已尝试导入的 File:Deepseek-logo-icon.svg 为同一标识的同源版本，属重复素材；导入通道已不可用，未再消耗导入预算"
+        },
+        {
+          "title": "File:DeepSeek logo.svg（ko/es/ps.wikipedia 文件页）",
+          "media_url": "未取得（本步骤未抓取该文件直链）",
+          "source_page_url": "https://ko.wikipedia.org/wiki/%ED%8C%8C%EC%9D%BC:DeepSeek_logo.svg",
+          "author_or_institution": "维基百科文件页；权利人 DeepSeek",
+          "date": "未取得",
+          "license_or_copyright_status": "MIT 许可 + 商标权提示（页面片段含完整 MIT 文本）",
+          "exclusion_reason": "同上，属同源重复标识素材"
+        }
+      ]
+    }
+  ],
+  "excluded_summary": {
+    "group_count": 7,
+    "structured_candidate_count": 42,
+    "count_note": "42 = ImageSearchTool 5 组 × 8 条（40 条）+ 组 G 的 2 条同源文件页候选；系统统计的候选 URL 166 条含缩略图与检索页链接，未逐条去重。",
+    "reasons_breakdown": {
+      "license_unverified_or_unknown": 34,
+      "non_free_or_rights_reserved": 3,
+      "trademark_or_third_party_asset_without_license": 3,
+      "import_failed": 1,
+      "duplicate_of_import_attempt": 1
+    }
+  },
+  "unverified_gaps": [
+    "本次未获得任何本地入库媒体文件：docs/media/ 目录下无本任务文件（唯一导入尝试失败），最终 Markdown 汇编如需配图，需在导入通道恢复后重新执行导入并重写本清单，或改用纯文字描述。",
+    "许可证核验主通道失效：WebFetchTool 对维基共享资源 API（imageinfo/extmetadata）的 3 次请求全部 Net::OpenTimeout，未能取得机器可读的 LicenseShortName / Artist / DateTimeOriginal 字段；DeepSeek 标识的 MIT 授权仅为 WebSearchTool 检索文件页文本的间接证据。",
+    "40 条 ImageSearchTool 候选的返回元数据中 creator / license / published_at 全部为 null，无法逐条完成“作者 + 日期 + 许可证”三项核验；本清单据实记录为“未取得”，未凭印象填写。",
+    "未覆盖音视频素材（ImageSearchTool 仅检索静态图像，MediaSearchTool 未使用）；若最终交付需要视频/播客素材，属未覆盖范围。",
+    "智谱 GLM-5、腾讯混元 Hy4、MiniMax M3.1 Flash、Qwen4、Kimi K3.1 Pro 等主体的官方发布图或架构示意图未检索到可核验授权版本（官方页面在文本阶段亦多为占位或未取得正文，见研究笔记 §10 G1–G5）。",
+    "WAIC 2026 现场照片在检索结果中仅见于媒体图集、机构活动页与展会信息站，均未见 CC 类开放许可；未检索维基共享资源命名空间（因 WebFetch 通道不可用），故“Commons 无可用现场图”不构成结论，仅记为未核验。",
+    "既有 docs/media_manifest.json 属 task-079 素材（FOSDEM/KubeCon/OpenSSF），其 2 条 FOSDEM 导入失败记录未并入本清单；如后续需要该任务素材，应回到 task-079 的清单处理。"
+  ],
+  "notes": [
+    "本清单为《中国开源大模型领域新闻摘要清单》的可选增强素材记录；selected 为空不影响 step-003 综合与 step-004 成稿的交付路径。",
+    "所有远程 URL 仅用于来源追溯；如后续导入成功，汇编正文只应引用导入后的本地相对路径 docs/media/<文件名>，不得直接引用远程 URL。",
+    "字段契约（沿用既有清单结构）：每条候选均含 source_page_url、author_or_institution、date、license_or_copyright_status、exclusion_reason；导入尝试含 media_url、import_status、import_error、local_path、index_ready。",
+    "导入预算说明：按工单要求仅对最合规的 1 条候选发起导入（预算 1–3 条），失败后不再重试其他候选，避免在通道不可用时反复消耗调用。",
+    "复用说明（requirement-5）：本地知识库 3 轮检索命中 17 条（memory 1 + rag_document 16），媒体素材记录 0 条、复用素材 0 条；仅复用既有清单的字段结构。"
+  ]
+}
